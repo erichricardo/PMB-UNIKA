@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.admin.DetailPendaftarController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_admin.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Detail Pendaftar" styleClass="page-title"/>
+                    <Label text="Informasi lengkap calon mahasiswa" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <HBox styleClass="card" spacing="16" alignment="CENTER_LEFT">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label fx:id="lblNama" styleClass="card-title-lg"/>
+                                <Label fx:id="lblStatus"/>
+                            </HBox>
+                            <Label fx:id="lblInfo" styleClass="muted"/>
+                        </VBox>
+                        <Button text="Kembali" onAction="#kembali" styleClass="btn-outline"/>
+                        <Button text="Verifikasi Dokumen" onAction="#keVerifikasi" styleClass="btn-primary"/>
+                    </HBox>
+                    <HBox spacing="20">
+                        <VBox spacing="20" HBox.hgrow="ALWAYS">
+                            <VBox styleClass="card" spacing="10">
+                                <Label text="Biodata" styleClass="card-title"/>
+                                <VBox fx:id="boxBiodata" spacing="6"/>
+                            </VBox>
+                            <VBox styleClass="card" spacing="10">
+                                <Label text="Pendidikan Terakhir" styleClass="card-title"/>
+                                <VBox fx:id="boxPendidikan" spacing="6"/>
+                            </VBox>
+                        </VBox>
+                        <VBox spacing="20" prefWidth="420" minWidth="360">
+                            <VBox styleClass="card" spacing="10">
+                                <Label text="Pilihan Program Studi" styleClass="card-title"/>
+                                <VBox fx:id="boxPilihan" spacing="6"/>
+                            </VBox>
+                            <VBox styleClass="card" spacing="8">
+                                <Label text="Dokumen" styleClass="card-title"/>
+                                <VBox fx:id="boxDokumen" spacing="2"/>
+                            </VBox>
+                            <VBox styleClass="card" spacing="10">
+                                <Label text="Nilai Seleksi" styleClass="card-title"/>
+                                <VBox fx:id="boxSeleksi" spacing="6"/>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

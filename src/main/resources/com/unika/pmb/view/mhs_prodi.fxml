@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.mahasiswa.ProdiController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_mhs.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Pilihan Program Studi" styleClass="page-title"/>
+                    <Label text="Pilih jalur dan maksimal 2 program studi" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <VBox styleClass="card" spacing="16">
+                        <Label text="Jalur dan Pilihan Program Studi" styleClass="card-title"/>
+                        <Label fx:id="lblInfo" styleClass="info-box" wrapText="true" maxWidth="Infinity"/>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Jalur Pendaftaran" styleClass="field-label"/>
+                            <ComboBox fx:id="cbJalur" maxWidth="Infinity" promptText="Pilih jalur"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Gelombang" styleClass="field-label"/>
+                            <ComboBox fx:id="cbGelombang" maxWidth="Infinity" promptText="Pilih gelombang"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Pilihan 1" styleClass="field-label"/>
+                            <ComboBox fx:id="cbPilihan1" maxWidth="Infinity" promptText="Pilih program studi"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Pilihan 2 (opsional)" styleClass="field-label"/>
+                            <ComboBox fx:id="cbPilihan2" maxWidth="Infinity" promptText="Pilih program studi"/>
+                        </VBox>
+                        </HBox>
+                    </VBox>
+                    <Label text="Daftar Program Studi" styleClass="section-title-sm"/>
+                    <FlowPane fx:id="paneProdi" hgap="16" vgap="16"/>
+                    <HBox spacing="12" alignment="CENTER_RIGHT">
+                        <Button text="Kembali" onAction="#kembali" styleClass="btn-outline"/>
+                        <Button fx:id="btnSimpan" text="Simpan Pilihan" onAction="#simpan" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

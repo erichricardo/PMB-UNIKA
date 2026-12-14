@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.admin.VerifikasiController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_admin.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Verifikasi Dokumen" styleClass="page-title"/>
+                    <Label text="Periksa keabsahan dokumen pendaftar" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <HBox spacing="20">
+                        <VBox styleClass="card" spacing="10" prefWidth="560" minWidth="500">
+                            <Label text="Antrean Verifikasi" styleClass="card-title"/>
+                            <TableView fx:id="tblAntrian" prefHeight="420" onMouseClicked="#pilih">
+                        <columns>
+                            <TableColumn text="No. Pendaftaran" prefWidth="140"><cellValueFactory><PropertyValueFactory property="noPendaftaran"/></cellValueFactory></TableColumn>
+                            <TableColumn text="Nama" prefWidth="180"><cellValueFactory><PropertyValueFactory property="nama"/></cellValueFactory></TableColumn>
+                            <TableColumn text="Program Studi" prefWidth="150"><cellValueFactory><PropertyValueFactory property="prodi"/></cellValueFactory></TableColumn>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                        <placeholder><Label text="Belum ada data" styleClass="muted"/></placeholder>
+                    </TableView>
+                            <Label text="Klik pendaftar untuk menampilkan dokumennya." styleClass="hint"/>
+                        </VBox>
+                        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblPendaftar" styleClass="card-title"/>
+                            <Label fx:id="lblInfo" styleClass="info-box" wrapText="true" maxWidth="Infinity"/>
+                            <VBox fx:id="boxDokumen" spacing="2"/>
+                            <Label text="Catatan untuk Pendaftar" styleClass="field-label"/>
+                            <TextArea fx:id="txtCatatan" prefRowCount="3" wrapText="true" promptText="Contoh: Scan rapor buram, mohon unggah ulang."/>
+                            <HBox spacing="12" alignment="CENTER_RIGHT">
+                                <Button fx:id="btnRevisi" text="Minta Revisi" onAction="#mintaRevisi" styleClass="btn-danger"/>
+                                <Button fx:id="btnSetujui" text="Setujui Verifikasi" onAction="#setujui" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

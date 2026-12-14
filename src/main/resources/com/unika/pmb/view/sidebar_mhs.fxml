@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.unika.pmb.controller.SidebarController" styleClass="sidebar" spacing="6" prefWidth="250">
+    <HBox styleClass="logo-box" spacing="12" alignment="CENTER_LEFT">
+        <Label text="U" styleClass="logo-mark"/>
+        <VBox>
+            <Label text="PMB UNIKA" styleClass="logo-title"/>
+            <Label text="Santo Thomas Medan" styleClass="logo-sub"/>
+        </VBox>
+    </HBox>
+    <Label text="MENU MAHASISWA" styleClass="sidebar-section"/>
+    <VBox fx:id="menu" spacing="4">
+        <Button text="Dashboard" userData="mhs_dashboard" onAction="#navigasi" styleClass="menu-item" maxWidth="Infinity"/>
+        <Button text="Formulir Pendaftaran" userData="mhs_formulir" onAction="#navigasi" styleClass="menu-item" maxWidth="Infinity"/>
+        <Button text="Program Studi" userData="mhs_prodi" onAction="#navigasi" styleClass="menu-item" maxWidth="Infinity"/>
+        <Button text="Upload Dokumen" userData="mhs_dokumen" onAction="#navigasi" styleClass="menu-item" maxWidth="Infinity"/>
+        <Button text="Status Pendaftaran" userData="mhs_status" onAction="#navigasi" styleClass="menu-item" maxWidth="Infinity"/>
+        <Button text="Pengumuman" userData="mhs_pengumuman" onAction="#navigasi" styleClass="menu-item" maxWidth="Infinity"/>
+    </VBox>
+    <Region VBox.vgrow="ALWAYS"/>
+    <Button text="Keluar" onAction="#logout" styleClass="menu-item,menu-logout" maxWidth="Infinity"/>
+</VBox>

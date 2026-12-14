@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.unika.pmb.controller.RegisterController" styleClass="auth-root">
+    <VBox styleClass="auth-left" spacing="20" HBox.hgrow="ALWAYS" prefWidth="560">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="U" styleClass="logo-mark"/>
+            <VBox>
+                <Label text="PMB UNIKA" styleClass="logo-title"/>
+                <Label text="Santo Thomas Medan" styleClass="logo-sub"/>
+            </VBox>
+        </HBox>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label text="Mulai Perjalanan Kuliahmu di Unika Santo Thomas" styleClass="auth-title" wrapText="true"/>
+        <Label text="Buat akun untuk mengisi formulir, memilih program studi, dan memantau status pendaftaran secara online." styleClass="auth-text" wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label text="© 2027 PMB Universitas Katolik Santo Thomas Medan" styleClass="logo-sub"/>
+    </VBox>
+    <StackPane styleClass="auth-right" HBox.hgrow="ALWAYS" prefWidth="620">
+        <VBox styleClass="card,auth-card" spacing="10" maxWidth="440" maxHeight="-Infinity">
+            <Label text="Buat Akun Baru" styleClass="card-title-lg"/>
+            <Label text="Isi data di bawah ini dengan benar." styleClass="muted"/>
+            <Label text="Nama Lengkap" styleClass="field-label"/>
+            <TextField fx:id="txtNama" promptText="Masukkan nama sesuai ijazah"/>
+            <Label text="Email" styleClass="field-label"/>
+            <TextField fx:id="txtEmail" promptText="contoh@email.com"/>
+            <Label text="Nomor HP / WhatsApp" styleClass="field-label"/>
+            <TextField fx:id="txtNoHp" promptText="08xxxxxxxxxx"/>
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="txtPassword" promptText="Minimal 8 karakter"/>
+            <Label text="Konfirmasi Password" styleClass="field-label"/>
+            <PasswordField fx:id="txtKonfirmasi" promptText="Ulangi password"/>
+            <CheckBox fx:id="chkSetuju" text="Saya menyetujui syarat dan ketentuan PMB"/>
+            <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
+            <Button text="Buat Akun" onAction="#daftar" styleClass="btn-primary" maxWidth="Infinity"/>
+            <HBox alignment="CENTER" spacing="4">
+                <Label text="Sudah punya akun?" styleClass="muted"/>
+                <Hyperlink text="Masuk di sini" onAction="#goLogin"/>
+            </HBox>
+            <Hyperlink text="Kembali ke beranda" onAction="#goLanding"/>
+        </VBox>
+    </StackPane>
+</HBox>

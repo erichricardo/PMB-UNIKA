@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.mahasiswa.DokumenController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_mhs.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Upload Dokumen" styleClass="page-title"/>
+                    <Label text="Unggah dokumen persyaratan pendaftaran" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <Label fx:id="lblInfo" styleClass="info-box" wrapText="true" maxWidth="Infinity"/>
+                    <Label fx:id="lblCatatan" styleClass="error-text" wrapText="true"/>
+                    <VBox styleClass="card" spacing="8">
+                        <Label text="Dokumen Persyaratan" styleClass="card-title"/>
+                        <VBox fx:id="boxDokumen" spacing="4"/>
+                    </VBox>
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button fx:id="btnKirim" text="Kirim Dokumen untuk Verifikasi" onAction="#kirim" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

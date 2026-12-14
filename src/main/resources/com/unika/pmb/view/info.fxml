@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.InfoController" fitToWidth="true" styleClass="public-root">
+    <VBox>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="28">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="U" styleClass="logo-mark-dark"/>
+                <VBox>
+                    <Label text="PMB UNIKA" styleClass="logo-title-dark"/>
+                    <Label text="Santo Thomas Medan" styleClass="muted"/>
+                </VBox>
+            </HBox>
+            <Hyperlink text="Beranda" onAction="#goLanding" styleClass="nav-link"/>
+            <Label text="Informasi PMB" styleClass="nav-link,nav-active"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Masuk" onAction="#goLogin" styleClass="btn-outline"/>
+            <Button text="Daftar Sekarang" onAction="#goRegister" styleClass="btn-primary"/>
+        </HBox>
+        <VBox styleClass="page-header" spacing="8">
+            <Label text="Informasi PMB 2027/2028" styleClass="header-title"/>
+            <Label text="Persyaratan, jadwal, jalur, dan biaya pendaftaran mahasiswa baru." styleClass="header-text"/>
+        </VBox>
+        <VBox styleClass="section" spacing="20">
+            <HBox spacing="20">
+                <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Persyaratan Pendaftaran" styleClass="card-title"/>
+                    <Label text="✓  Lulusan SMA/SMK/MA sederajat (tahun 2025-2027)" styleClass="kv-value" wrapText="true"/>
+                    <Label text="✓  Pas foto berwarna ukuran 3x4" styleClass="kv-value" wrapText="true"/>
+                    <Label text="✓  Scan KTP atau Kartu Keluarga" styleClass="kv-value" wrapText="true"/>
+                    <Label text="✓  Scan ijazah atau Surat Keterangan Lulus (SKL)" styleClass="kv-value" wrapText="true"/>
+                    <Label text="✓  Scan rapor semester 1-5" styleClass="kv-value" wrapText="true"/>
+                    <Label text="✓  Bukti pembayaran biaya pendaftaran" styleClass="kv-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Jadwal Pendaftaran" styleClass="card-title"/>
+                    <GridPane styleClass="jadwal-grid">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="40"/>
+                            <ColumnConstraints percentWidth="30"/>
+                            <ColumnConstraints percentWidth="30"/>
+                        </columnConstraints>
+                        <Label text="Kegiatan" styleClass="grid-head" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label text="Gelombang 1" styleClass="grid-head" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Gelombang 2" styleClass="grid-head" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <Label text="Pendaftaran Online" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label text="6 Jan - 31 Mar 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="1 Apr - 30 Jun 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <Label text="Verifikasi Dokumen" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label text="1 - 7 Apr 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="1 - 7 Jul 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <Label text="Tes Seleksi" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label text="12 Apr 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="12 Jul 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                        <Label text="Pengumuman" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <Label text="20 Apr 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <Label text="20 Jul 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                        <Label text="Daftar Ulang" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <Label text="21 Apr - 5 Mei 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        <Label text="21 Jul - 5 Agu 2027" styleClass="grid-cell" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                    </GridPane>
+                </VBox>
+            </HBox>
+            <Label text="Jalur Pendaftaran" styleClass="section-title"/>
+            <HBox spacing="20">
+                <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Jalur Reguler" styleClass="card-title-burgundy"/>
+                    <Label text="Seleksi berdasarkan tes tertulis dan nilai rapor." styleClass="muted" wrapText="true"/>
+                    <Label text="Biaya pendaftaran: Rp 300.000" styleClass="kv-value"/>
+                </VBox>
+                <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Jalur Prestasi" styleClass="card-title-burgundy"/>
+                    <Label text="Untuk siswa berprestasi akademik maupun non-akademik." styleClass="muted" wrapText="true"/>
+                    <Label text="Biaya pendaftaran: Rp 200.000" styleClass="kv-value"/>
+                </VBox>
+                <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Jalur Beasiswa" styleClass="card-title-burgundy"/>
+                    <Label text="Untuk calon mahasiswa berprestasi dengan kendala biaya." styleClass="muted" wrapText="true"/>
+                    <Label text="Biaya pendaftaran: Gratis" styleClass="kv-value"/>
+                </VBox>
+            </HBox>
+            <HBox styleClass="cta" spacing="16" alignment="CENTER_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Siap mendaftar?" styleClass="card-title"/>
+                    <Label text="Buat akun sekarang dan lengkapi pendaftaranmu secara online." styleClass="muted"/>
+                </VBox>
+                <Button text="Daftar Sekarang" onAction="#goRegister" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+        <HBox styleClass="footer" spacing="60">
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="PMB UNIKA Santo Thomas Medan" styleClass="footer-title"/>
+                <Label text="Sistem Informasi Pendaftaran Mahasiswa Baru" styleClass="footer-text"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Kontak PMB" styleClass="footer-title"/>
+                <Label text="Jl. Setia Budi, Medan, Sumatera Utara" styleClass="footer-text"/>
+                <Label text="pmb@contoh.ac.id  |  (061) 000-0000" styleClass="footer-text"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.mahasiswa.StatusController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_mhs.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Status Pendaftaran" styleClass="page-title"/>
+                    <Label text="Pantau proses pendaftaranmu" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <HBox spacing="20">
+                        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Riwayat Proses Pendaftaran" styleClass="card-title"/>
+                            <VBox fx:id="boxRiwayat" spacing="4"/>
+                        </VBox>
+                        <VBox spacing="20" prefWidth="400" minWidth="340">
+                            <VBox styleClass="card" spacing="10">
+                                <Label text="Ringkasan Pendaftaran" styleClass="card-title"/>
+                                <VBox fx:id="boxRingkasan" spacing="6"/>
+                            </VBox>
+                            <VBox styleClass="card,card-gold" spacing="8">
+                                <Label text="Catatan Panitia" styleClass="card-title"/>
+                                <Label fx:id="lblCatatan" styleClass="kv-value" wrapText="true"/>
+                            </VBox>
+                            <Button text="Lihat Pengumuman" onAction="#goPengumuman" styleClass="btn-primary" maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

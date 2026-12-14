@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.LandingController" fitToWidth="true" styleClass="public-root">
+    <VBox>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="28">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="U" styleClass="logo-mark-dark"/>
+                <VBox>
+                    <Label text="PMB UNIKA" styleClass="logo-title-dark"/>
+                    <Label text="Santo Thomas Medan" styleClass="muted"/>
+                </VBox>
+            </HBox>
+            <Label text="Beranda" styleClass="nav-link,nav-active"/>
+            <Hyperlink text="Informasi PMB" onAction="#goInfo" styleClass="nav-link"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Masuk" onAction="#goLogin" styleClass="btn-outline"/>
+            <Button text="Daftar Sekarang" onAction="#goRegister" styleClass="btn-primary"/>
+        </HBox>
+        <HBox styleClass="hero" spacing="48" alignment="CENTER_LEFT">
+            <VBox spacing="18" HBox.hgrow="ALWAYS">
+                <Label text="Pendaftaran Gelombang 1 Telah Dibuka" styleClass="badge,badge-gold"/>
+                <Label text="Penerimaan Mahasiswa Baru&#10;Tahun Akademik 2027/2028" styleClass="hero-title" wrapText="true"/>
+                <Label text="Wujudkan masa depanmu bersama Universitas Katolik Santo Thomas Medan. Daftar online, pantau status pendaftaran, dan lihat hasil seleksi dari mana saja." styleClass="hero-text" wrapText="true"/>
+                <HBox spacing="14">
+                    <Button text="Daftar Sekarang" onAction="#goRegister" styleClass="btn-primary"/>
+                    <Button text="Lihat Informasi PMB" onAction="#goInfo" styleClass="btn-outline"/>
+                </HBox>
+            </VBox>
+            <StackPane styleClass="hero-image" prefWidth="460" prefHeight="320" minWidth="360">
+                <Label text="Universitas Katolik&#10;Santo Thomas Medan" styleClass="hero-image-text"/>
+            </StackPane>
+        </HBox>
+        <HBox styleClass="stats-bar" spacing="24">
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="3" styleClass="stat-big"/>
+                <Label text="Jalur Pendaftaran" styleClass="muted"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="2" styleClass="stat-big"/>
+                <Label text="Gelombang Pendaftaran" styleClass="muted"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="100%" styleClass="stat-big"/>
+                <Label text="Pendaftaran Online" styleClass="muted"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="24 Jam" styleClass="stat-big"/>
+                <Label text="Akses Sistem PMB" styleClass="muted"/>
+            </VBox>
+        </HBox>
+        <VBox styleClass="section" spacing="16">
+            <Label text="Alur Pendaftaran" styleClass="section-title"/>
+            <Label text="Empat langkah mudah untuk menjadi mahasiswa baru." styleClass="muted"/>
+            <HBox spacing="20">
+                <VBox styleClass="card,step-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="01" styleClass="step-num"/>
+                    <Label text="Buat Akun" styleClass="card-title"/>
+                    <Label text="Registrasi dengan email dan nomor HP aktif." styleClass="muted" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card,step-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="02" styleClass="step-num"/>
+                    <Label text="Isi Formulir" styleClass="card-title"/>
+                    <Label text="Lengkapi biodata dan pilih program studi." styleClass="muted" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card,step-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="03" styleClass="step-num"/>
+                    <Label text="Unggah Dokumen" styleClass="card-title"/>
+                    <Label text="Unggah pas foto, KK, ijazah/SKL, rapor, dan bukti bayar." styleClass="muted" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card,step-card" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="04" styleClass="step-num"/>
+                    <Label text="Seleksi dan Pengumuman" styleClass="card-title"/>
+                    <Label text="Ikuti verifikasi dan lihat hasil seleksi." styleClass="muted" wrapText="true"/>
+                </VBox>
+            </HBox>
+        </VBox>
+        <HBox styleClass="footer" spacing="60">
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="PMB UNIKA Santo Thomas Medan" styleClass="footer-title"/>
+                <Label text="Sistem Informasi Pendaftaran Mahasiswa Baru" styleClass="footer-text"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Kontak PMB" styleClass="footer-title"/>
+                <Label text="Jl. Setia Budi, Medan, Sumatera Utara" styleClass="footer-text"/>
+                <Label text="pmb@contoh.ac.id  |  (061) 000-0000" styleClass="footer-text"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

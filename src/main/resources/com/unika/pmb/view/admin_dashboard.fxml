@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.admin.DashboardAdminController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_admin.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Dashboard Admin" styleClass="page-title"/>
+                    <Label text="Ringkasan PMB 2027/2028" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <HBox spacing="16">
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Total Pendaftar" styleClass="stat-label"/>
+                        <Label fx:id="lblTotal" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Menunggu Verifikasi" styleClass="stat-label"/>
+                        <Label fx:id="lblMenunggu" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Terverifikasi" styleClass="stat-label"/>
+                        <Label fx:id="lblTerverifikasi" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Lulus Seleksi" styleClass="stat-label"/>
+                        <Label fx:id="lblLulus" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    </HBox>
+                    <HBox spacing="20">
+                        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Pendaftar per Program Studi" styleClass="card-title"/>
+                            <BarChart fx:id="chartProdi" legendVisible="false" animated="false" prefHeight="300">
+                                <xAxis><CategoryAxis/></xAxis>
+                                <yAxis><NumberAxis minorTickVisible="false"/></yAxis>
+                            </BarChart>
+                        </VBox>
+                        <VBox styleClass="card" spacing="12" prefWidth="340" minWidth="300">
+                            <Label text="Status Pendaftaran" styleClass="card-title"/>
+                            <VBox fx:id="boxStatus" spacing="12"/>
+                        </VBox>
+                    </HBox>
+                    <VBox styleClass="card" spacing="12">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Pendaftar Terbaru" styleClass="card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Hyperlink text="Lihat semua" onAction="#lihatSemua"/>
+                        </HBox>
+                        <TableView fx:id="tblTerbaru" prefHeight="250" onMouseClicked="#bukaDetail">
+                        <columns>
+                            <TableColumn text="No. Pendaftaran" prefWidth="150"><cellValueFactory><PropertyValueFactory property="noPendaftaran"/></cellValueFactory></TableColumn>
+                            <TableColumn text="Nama" prefWidth="220"><cellValueFactory><PropertyValueFactory property="nama"/></cellValueFactory></TableColumn>
+                            <TableColumn text="Program Studi" prefWidth="180"><cellValueFactory><PropertyValueFactory property="prodi"/></cellValueFactory></TableColumn>
+                            <TableColumn text="Tanggal Daftar" prefWidth="140"><cellValueFactory><PropertyValueFactory property="tanggal"/></cellValueFactory></TableColumn>
+                            <TableColumn text="Status" prefWidth="160"><cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory></TableColumn>
+                        </columns>
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                        <placeholder><Label text="Belum ada data" styleClass="muted"/></placeholder>
+                    </TableView>
+                        <Label text="Klik dua kali pada baris untuk melihat detail." styleClass="hint"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

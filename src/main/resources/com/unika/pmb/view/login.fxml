@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.unika.pmb.controller.LoginController" styleClass="auth-root">
+    <VBox styleClass="auth-left" spacing="20" HBox.hgrow="ALWAYS" prefWidth="560">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="U" styleClass="logo-mark"/>
+            <VBox>
+                <Label text="PMB UNIKA" styleClass="logo-title"/>
+                <Label text="Santo Thomas Medan" styleClass="logo-sub"/>
+            </VBox>
+        </HBox>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label text="Selamat Datang Kembali" styleClass="auth-title" wrapText="true"/>
+        <Label text="Masuk untuk melanjutkan pendaftaran atau mengelola data PMB sebagai panitia." styleClass="auth-text" wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label text="© 2027 PMB Universitas Katolik Santo Thomas Medan" styleClass="logo-sub"/>
+    </VBox>
+    <StackPane styleClass="auth-right" HBox.hgrow="ALWAYS" prefWidth="620">
+        <VBox styleClass="card,auth-card" spacing="10" maxWidth="440" maxHeight="-Infinity">
+            <Label text="Masuk ke Akun" styleClass="card-title-lg"/>
+            <Label text="Calon mahasiswa dan panitia masuk melalui halaman ini." styleClass="muted" wrapText="true"/>
+            <Label text="Email" styleClass="field-label"/>
+            <TextField fx:id="txtEmail" promptText="contoh@email.com" onAction="#masuk"/>
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="txtPassword" promptText="Password" onAction="#masuk"/>
+            <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
+            <Button text="Masuk" onAction="#masuk" styleClass="btn-primary" maxWidth="Infinity"/>
+            <HBox alignment="CENTER" spacing="4">
+                <Label text="Belum punya akun?" styleClass="muted"/>
+                <Hyperlink text="Daftar sekarang" onAction="#goRegister"/>
+            </HBox>
+            <Hyperlink text="Kembali ke beranda" onAction="#goLanding"/>
+            <Label text="Akun demo (data simulasi): admin@pmb-simulasi.ac.id / password123" styleClass="hint" wrapText="true"/>
+        </VBox>
+    </StackPane>
+</HBox>

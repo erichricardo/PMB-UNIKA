@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.mahasiswa.DashboardMhsController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_mhs.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Dashboard" styleClass="page-title"/>
+                    <Label text="Selamat datang di portal PMB" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <HBox styleClass="banner" spacing="20" alignment="CENTER_LEFT">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblSapaan" styleClass="banner-title"/>
+                            <Label fx:id="lblBanner" styleClass="banner-text" wrapText="true"/>
+                        </VBox>
+                        <Button text="Lanjutkan Pendaftaran" onAction="#lanjutkan" styleClass="btn-gold"/>
+                    </HBox>
+                    <HBox spacing="16">
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Nomor Pendaftaran" styleClass="stat-label"/>
+                        <Label fx:id="lblNo" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Program Studi Pilihan" styleClass="stat-label"/>
+                        <Label fx:id="lblProdi" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="card,stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Jalur Pendaftaran" styleClass="stat-label"/>
+                        <Label fx:id="lblJalur" text="-" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="card,stat-card" spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Status" styleClass="stat-label"/>
+                        <Label fx:id="lblStatus" text="-"/>
+                    </VBox>
+                    </HBox>
+                    <HBox spacing="20">
+                        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                            <Label text="Progres Pendaftaran" styleClass="card-title"/>
+                            <Label fx:id="lblProgres" styleClass="muted"/>
+                            <ProgressBar fx:id="progress" maxWidth="Infinity" progress="0"/>
+                            <VBox fx:id="boxTahap" spacing="4"/>
+                        </VBox>
+                        <VBox styleClass="card" spacing="12" prefWidth="360" minWidth="300">
+                            <Label text="Pengumuman Terbaru" styleClass="card-title"/>
+                            <VBox fx:id="boxPengumuman" spacing="4"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

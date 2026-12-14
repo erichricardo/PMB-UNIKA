@@ -1,0 +1,317 @@
+/* =====================================================================
+   Tema SI PMB Unika Santo Thomas - Burgundy & Emas (sesuai desain Figma)
+   ===================================================================== */
+.root {
+    -burgundy: #7A1E2E;
+    -burgundy-dark: #4E0F1B;
+    -burgundy-soft: #F6E9EB;
+    -gold: #C9A227;
+    -gold-soft: #F7EFD6;
+    -gold-text: #7A5C00;
+    -bg: #FAF7F5;
+    -surface: #FFFFFF;
+    -text: #2B1A1E;
+    -muted: #6E6264;
+    -border: #E8DEDF;
+    -success: #2E7D4F;
+    -success-soft: #E3F2E8;
+    -warning: #9A6A00;
+    -warning-soft: #FBF0DA;
+    -danger: #B3261E;
+    -danger-soft: #F9E1DF;
+    -info: #2F5D8A;
+    -info-soft: #E2ECF5;
+    -fx-font-family: "Segoe UI", "Inter", "Arial";
+    -fx-font-size: 13px;
+    -fx-text-fill: -text;
+    -fx-background-color: -bg;
+}
+
+/* ---------- Tata letak utama ---------- */
+.app-root { -fx-background-color: -bg; }
+
+.sidebar {
+    -fx-background-color: -burgundy-dark;
+    -fx-padding: 24 16 20 16;
+}
+.logo-box { -fx-padding: 0 4 18 4; }
+.logo-mark {
+    -fx-background-color: -gold;
+    -fx-text-fill: -burgundy-dark;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-min-width: 40px; -fx-min-height: 40px;
+    -fx-alignment: center;
+    -fx-background-radius: 10;
+}
+.logo-title { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.logo-sub { -fx-text-fill: #E9D9DC; -fx-font-size: 11px; }
+.sidebar-section {
+    -fx-text-fill: #C9A9AF;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 8 4 8;
+}
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F3E7E9;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 11 14 11 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.menu-item:hover { -fx-background-color: rgba(255, 255, 255, 0.08); }
+.menu-item.active {
+    -fx-background-color: -burgundy;
+    -fx-text-fill: #E9C964;
+    -fx-font-weight: bold;
+}
+.menu-logout { -fx-text-fill: #E9D9DC; }
+
+.topbar {
+    -fx-background-color: -surface;
+    -fx-padding: 18 32 18 32;
+    -fx-border-color: transparent transparent -border transparent;
+}
+.page-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.page-subtitle { -fx-text-fill: -muted; -fx-font-size: 13px; }
+.user-chip {
+    -fx-background-color: -gold-soft;
+    -fx-text-fill: -gold-text;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-background-radius: 999;
+}
+.content-scroll, .content-scroll > .viewport { -fx-background-color: -bg; -fx-background: -bg; }
+.page-content { -fx-padding: 28 32 32 32; -fx-background-color: -bg; }
+
+/* ---------- Kartu & teks ---------- */
+.card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -border;
+    -fx-border-radius: 12;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(78, 15, 27, 0.07), 14, 0, 0, 3);
+}
+.card-gold { -fx-background-color: -gold-soft; -fx-border-color: -gold; }
+.card-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.card-title-lg { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.card-title-burgundy { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -burgundy; }
+.section-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.section-title-sm { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.muted { -fx-text-fill: -muted; }
+.hint { -fx-text-fill: -muted; -fx-font-size: 12px; -fx-font-style: italic; }
+.field-label { -fx-font-weight: bold; -fx-text-fill: -text; -fx-font-size: 12.5px; }
+.error-text { -fx-text-fill: -danger; }
+.info-box {
+    -fx-background-color: -info-soft;
+    -fx-text-fill: -info;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 10;
+}
+.kv-row { -fx-padding: 3 0 3 0; }
+.kv-key { -fx-text-fill: -muted; }
+.kv-value { -fx-text-fill: -text; -fx-font-weight: 600; }
+.list-item {
+    -fx-padding: 12 0 12 0;
+    -fx-border-color: transparent transparent -border transparent;
+}
+.tahap-row {
+    -fx-padding: 12 0 12 0;
+    -fx-border-color: transparent transparent -border transparent;
+}
+.tahap-judul { -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: -text; }
+.isi-pengumuman { -fx-text-fill: -muted; -fx-padding: 4 0 0 0; }
+.dot { -fx-font-size: 16px; }
+.dot-done { -fx-text-fill: -success; }
+.dot-current { -fx-text-fill: -gold; }
+.dot-danger { -fx-text-fill: -danger; }
+.dot-todo { -fx-text-fill: #CFC4C6; }
+
+.stat-card { -fx-padding: 18 20 18 20; }
+.stat-label { -fx-text-fill: -muted; -fx-font-size: 12.5px; }
+.stat-value { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -text; }
+
+/* ---------- Badge ---------- */
+.badge {
+    -fx-padding: 4 11 4 11;
+    -fx-background-radius: 999;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.badge-success { -fx-background-color: -success-soft; -fx-text-fill: -success; }
+.badge-warning { -fx-background-color: -warning-soft; -fx-text-fill: -warning; }
+.badge-danger { -fx-background-color: -danger-soft; -fx-text-fill: -danger; }
+.badge-info { -fx-background-color: -info-soft; -fx-text-fill: -info; }
+.badge-neutral { -fx-background-color: #F1EBEC; -fx-text-fill: -muted; }
+.badge-gold { -fx-background-color: -gold-soft; -fx-text-fill: -gold-text; }
+
+/* ---------- Tombol ---------- */
+.btn-primary, .btn-outline, .btn-gold, .btn-danger, .btn-small {
+    -fx-font-weight: bold;
+    -fx-font-size: 13.5px;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-primary { -fx-background-color: -burgundy; -fx-text-fill: white; }
+.btn-primary:hover { -fx-background-color: -burgundy-dark; }
+.btn-outline {
+    -fx-background-color: white;
+    -fx-text-fill: -burgundy;
+    -fx-border-color: -burgundy;
+}
+.btn-outline:hover { -fx-background-color: -burgundy-soft; }
+.btn-gold { -fx-background-color: -gold; -fx-text-fill: -burgundy-dark; }
+.btn-gold:hover { -fx-background-color: #B8921F; }
+.btn-danger { -fx-background-color: white; -fx-text-fill: -danger; -fx-border-color: -danger; }
+.btn-danger:hover { -fx-background-color: -danger-soft; }
+.btn-small {
+    -fx-background-color: white;
+    -fx-text-fill: -burgundy;
+    -fx-border-color: -border;
+    -fx-padding: 5 12 5 12;
+    -fx-font-size: 12px;
+}
+.button:disabled { -fx-opacity: 0.45; }
+
+/* ---------- Input ---------- */
+.text-field, .password-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 13.5px;
+}
+.text-field, .password-field { -fx-padding: 9 12 9 12; }
+.text-area .content { -fx-background-color: white; -fx-background-radius: 8; }
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -burgundy;
+}
+.date-picker .text-field { -fx-border-color: transparent; }
+.check-box .box { -fx-background-radius: 4; -fx-border-radius: 4; -fx-border-color: -border; }
+.check-box:selected .box { -fx-background-color: -burgundy; -fx-border-color: -burgundy; }
+.check-box:selected .mark { -fx-background-color: white; }
+.hyperlink { -fx-text-fill: -burgundy; -fx-font-weight: bold; -fx-border-color: transparent; }
+
+/* ---------- Progress & grafik ---------- */
+.progress-bar > .bar {
+    -fx-background-color: -gold;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+.progress-bar > .track { -fx-background-color: #F1EBEC; -fx-background-radius: 999; }
+.bar-success > .bar { -fx-background-color: -success; }
+.bar-warning > .bar { -fx-background-color: -gold; }
+.bar-danger > .bar { -fx-background-color: -danger; }
+.bar-info > .bar { -fx-background-color: -info; }
+.bar-neutral > .bar { -fx-background-color: #B9AEB0; }
+.chart-bar { -fx-bar-fill: -burgundy; }
+.chart-plot-background { -fx-background-color: white; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+
+/* ---------- Tabel ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.table-view .column-header-background { -fx-background-color: #F4EDEE; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #F4EDEE;
+    -fx-border-color: transparent;
+    -fx-size: 40px;
+}
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-font-weight: bold; -fx-alignment: center-left; }
+.table-row-cell { -fx-cell-size: 42px; -fx-background-color: white; -fx-border-color: transparent transparent -border transparent; }
+.table-row-cell:hover { -fx-background-color: -burgundy-soft; }
+.table-row-cell:selected { -fx-background-color: -gold-soft; }
+.table-row-cell:selected .text { -fx-fill: -text; }
+.table-cell { -fx-padding: 0 12 0 12; -fx-alignment: center-left; }
+
+/* ---------- Banner & hasil ---------- */
+.banner {
+    -fx-background-color: -burgundy;
+    -fx-background-radius: 16;
+    -fx-padding: 26 30 26 30;
+}
+.banner-title { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.banner-text { -fx-text-fill: -gold-soft; -fx-font-size: 14px; }
+.hasil-box { -fx-background-radius: 16; -fx-padding: 30 34 30 34; }
+.hasil-lulus { -fx-background-color: -burgundy; }
+.hasil-gagal { -fx-background-color: #5C4A4D; }
+.hasil-tunggu { -fx-background-color: white; -fx-border-color: -border; -fx-border-radius: 16; }
+.hasil-kecil { -fx-text-fill: #E9C964; -fx-font-weight: bold; -fx-font-size: 12px; }
+.hasil-judul { -fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; }
+.hasil-judul-gelap { -fx-text-fill: -text; -fx-font-size: 20px; -fx-font-weight: bold; }
+.hasil-teks { -fx-text-fill: -gold-soft; -fx-font-size: 14px; }
+.prodi-card { -fx-padding: 18; }
+.form-panel {
+    -fx-background-color: -bg;
+    -fx-background-radius: 10;
+    -fx-padding: 16;
+}
+
+/* ---------- Halaman publik ---------- */
+.public-root, .public-root > .viewport { -fx-background-color: white; -fx-background: white; }
+.navbar {
+    -fx-background-color: white;
+    -fx-padding: 16 64 16 64;
+    -fx-border-color: transparent transparent -border transparent;
+}
+.logo-mark-dark {
+    -fx-background-color: -burgundy;
+    -fx-text-fill: -gold;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-min-width: 40px; -fx-min-height: 40px;
+    -fx-alignment: center;
+    -fx-background-radius: 10;
+}
+.logo-title-dark { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -text; }
+.nav-link { -fx-text-fill: -muted; -fx-font-weight: normal; -fx-font-size: 14px; }
+.nav-active { -fx-text-fill: -burgundy; -fx-font-weight: bold; }
+.hero { -fx-background-color: -burgundy-soft; -fx-padding: 64; }
+.hero-title { -fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: -burgundy-dark; }
+.hero-text { -fx-font-size: 16px; -fx-text-fill: -muted; }
+.hero-image {
+    -fx-background-color: linear-gradient(to bottom right, -burgundy, -burgundy-dark);
+    -fx-background-radius: 18;
+}
+.hero-image-text { -fx-text-fill: -gold; -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-alignment: center; }
+.stats-bar {
+    -fx-padding: 32 64 32 64;
+    -fx-border-color: transparent transparent -border transparent;
+}
+.stat-big { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -burgundy; }
+.section { -fx-padding: 48 64 48 64; }
+.step-card { -fx-padding: 20; }
+.step-num {
+    -fx-background-color: -gold-soft;
+    -fx-text-fill: -gold-text;
+    -fx-font-weight: bold;
+    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 8;
+}
+.page-header { -fx-background-color: -burgundy; -fx-padding: 40 64 40 64; }
+.header-title { -fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold; }
+.header-text { -fx-text-fill: -gold-soft; -fx-font-size: 15px; }
+.jadwal-grid { -fx-border-color: -border; -fx-border-radius: 8; }
+.grid-head { -fx-background-color: #F4EDEE; -fx-font-weight: bold; -fx-text-fill: -muted; -fx-padding: 10 12 10 12; }
+.grid-cell { -fx-padding: 10 12 10 12; -fx-border-color: -border transparent transparent transparent; }
+.cta { -fx-background-color: -gold-soft; -fx-background-radius: 12; -fx-padding: 24 28 24 28; }
+.footer { -fx-background-color: -burgundy-dark; -fx-padding: 36 64 36 64; }
+.footer-title { -fx-text-fill: -gold; -fx-font-weight: bold; -fx-font-size: 14px; }
+.footer-text { -fx-text-fill: #F3E7E9; }
+
+/* ---------- Login & registrasi ---------- */
+.auth-left { -fx-background-color: -burgundy; -fx-padding: 56; }
+.auth-title { -fx-text-fill: white; -fx-font-size: 34px; -fx-font-weight: bold; }
+.auth-text { -fx-text-fill: -gold-soft; -fx-font-size: 15px; }
+.auth-right { -fx-background-color: -bg; -fx-padding: 32; }
+.auth-card { -fx-padding: 32 36 32 36; }

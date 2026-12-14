@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unika.pmb.controller.mahasiswa.FormulirController" styleClass="app-root">
+    <left>
+        <fx:include source="sidebar_mhs.fxml"/>
+    </left>
+    <center>
+        <VBox>
+            <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2">
+                    <Label text="Formulir Pendaftaran" styleClass="page-title"/>
+                    <Label text="Lengkapi biodata sesuai dokumen resmi" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUser" styleClass="user-chip"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+                <VBox styleClass="page-content" spacing="20">
+                    <VBox styleClass="card" spacing="16">
+                        <Label text="Data Pribadi" styleClass="card-title"/>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Nama Lengkap" styleClass="field-label"/>
+                            <TextField fx:id="txtNama"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="NIK (16 digit)" styleClass="field-label"/>
+                            <TextField fx:id="txtNik" promptText="1271xxxxxxxxxxxx"/>
+                        </VBox>
+                        </HBox>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Tempat Lahir" styleClass="field-label"/>
+                            <TextField fx:id="txtTempatLahir"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Tanggal Lahir" styleClass="field-label"/>
+                            <DatePicker fx:id="dpTanggalLahir" maxWidth="Infinity"/>
+                        </VBox>
+                        </HBox>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Jenis Kelamin" styleClass="field-label"/>
+                            <ComboBox fx:id="cbJenisKelamin" maxWidth="Infinity" promptText="Pilih"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Agama" styleClass="field-label"/>
+                            <ComboBox fx:id="cbAgama" maxWidth="Infinity" promptText="Pilih"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Nomor HP / WhatsApp" styleClass="field-label"/>
+                            <TextField fx:id="txtNoHp"/>
+                        </VBox>
+                        </HBox>
+                    </VBox>
+                    <VBox styleClass="card" spacing="16">
+                        <Label text="Alamat" styleClass="card-title"/>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Alamat Lengkap" styleClass="field-label"/>
+                            <TextArea fx:id="txtAlamat" prefRowCount="3" wrapText="true"/>
+                        </VBox>
+                        </HBox>
+                    </VBox>
+                    <VBox styleClass="card" spacing="16">
+                        <Label text="Pendidikan Terakhir" styleClass="card-title"/>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Asal Sekolah" styleClass="field-label"/>
+                            <TextField fx:id="txtAsalSekolah"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Jurusan" styleClass="field-label"/>
+                            <TextField fx:id="txtJurusan" promptText="IPA / IPS / ..."/>
+                        </VBox>
+                        </HBox>
+                        <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Tahun Lulus" styleClass="field-label"/>
+                            <TextField fx:id="txtTahunLulus" promptText="2027"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Rata-rata Nilai Rapor" styleClass="field-label"/>
+                            <TextField fx:id="txtNilaiRapor" promptText="contoh 85.40"/>
+                        </VBox>
+                        </HBox>
+                    </VBox>
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="Simpan dan Lanjutkan" onAction="#simpan" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
